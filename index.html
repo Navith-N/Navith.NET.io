@@ -1,0 +1,3000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>NAVITH EXPENSE TRACKER</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #ffffff;
+      background: #03050b;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -50%;
+      z-index: -3;
+      background:
+        radial-gradient(
+          circle at 20% 20%,
+          rgba(0, 110, 255, 0.22),
+          transparent 28%
+        ),
+        radial-gradient(
+          circle at 80% 30%,
+          rgba(130, 0, 255, 0.20),
+          transparent 28%
+        ),
+        radial-gradient(
+          circle at 50% 90%,
+          rgba(0, 200, 255, 0.12),
+          transparent 25%
+        );
+      animation: backgroundFloat 15s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        linear-gradient(
+          115deg,
+          transparent 0%,
+          rgba(0, 170, 255, 0.04) 45%,
+          rgba(170, 0, 255, 0.06) 50%,
+          transparent 55%
+        );
+      background-size: 250% 250%;
+      animation: lightSweep 10s linear infinite;
+    }
+
+    @keyframes backgroundFloat {
+      from {
+        transform: translate3d(-2%, -2%, 0) scale(1);
+      }
+
+      to {
+        transform: translate3d(2%, 2%, 0) scale(1.08);
+      }
+    }
+
+    @keyframes lightSweep {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      100% {
+        background-position: 100% 50%;
+      }
+    }
+
+    /* PARTICLES */
+
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(80, 190, 255, 0.8);
+      box-shadow: 0 0 12px rgba(50, 170, 255, 0.8);
+      animation: particleMove linear infinite;
+    }
+
+    .particle:nth-child(1) {
+      left: 10%;
+      top: 80%;
+      animation-duration: 11s;
+    }
+
+    .particle:nth-child(2) {
+      left: 25%;
+      top: 60%;
+      animation-duration: 14s;
+    }
+
+    .particle:nth-child(3) {
+      left: 40%;
+      top: 90%;
+      animation-duration: 12s;
+    }
+
+    .particle:nth-child(4) {
+      left: 60%;
+      top: 70%;
+      animation-duration: 16s;
+    }
+
+    .particle:nth-child(5) {
+      left: 75%;
+      top: 85%;
+      animation-duration: 13s;
+    }
+
+    .particle:nth-child(6) {
+      left: 90%;
+      top: 65%;
+      animation-duration: 15s;
+    }
+
+    @keyframes particleMove {
+      0% {
+        transform: translateY(100px);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: 1;
+      }
+
+      80% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(-900px);
+        opacity: 0;
+      }
+    }
+
+    /* TOP BAR */
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 76px;
+      padding: 0 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      background: rgba(3, 5, 11, 0.82);
+      backdrop-filter: blur(18px);
+
+      border-bottom: 1px solid rgba(50, 160, 255, 0.25);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .brand-logo-wrapper {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    .brand-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+
+      filter:
+        drop-shadow(0 0 7px rgba(0, 150, 255, 0.8))
+        drop-shadow(0 0 15px rgba(130, 0, 255, 0.4));
+
+      animation:
+        brandPulse 3s ease-in-out infinite,
+        brandGlow 4s ease-in-out infinite;
+    }
+
+    @keyframes brandPulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.06);
+      }
+    }
+
+    @keyframes brandGlow {
+      0%, 100% {
+        filter:
+          drop-shadow(0 0 7px rgba(0, 150, 255, 0.7))
+          drop-shadow(0 0 15px rgba(130, 0, 255, 0.3));
+      }
+
+      50% {
+        filter:
+          drop-shadow(0 0 11px rgba(0, 190, 255, 1))
+          drop-shadow(0 0 24px rgba(130, 0, 255, 0.55));
+      }
+    }
+
+    .admin-button {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(70, 180, 255, 0.8);
+      background: rgba(10, 25, 50, 0.9);
+      color: white;
+      font-size: 21px;
+      cursor: pointer;
+
+      box-shadow:
+        0 0 12px rgba(0, 150, 255, 0.35),
+        inset 0 0 12px rgba(0, 120, 255, 0.1);
+
+      transition: 0.3s;
+    }
+
+    .admin-button:hover {
+      transform: rotate(8deg) scale(1.1);
+
+      box-shadow:
+        0 0 20px rgba(0, 160, 255, 0.7),
+        0 0 40px rgba(120, 0, 255, 0.3);
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 650px;
+      padding: 75px 20px 55px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero-logo-wrapper {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 35px;
+      flex-shrink: 0;
+    }
+
+    .hero-logo-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: -25px;
+      border-radius: 50%;
+      border: 2px solid rgba(50, 160, 255, 0.25);
+      box-shadow:
+        0 0 25px rgba(0, 140, 255, 0.3),
+        0 0 60px rgba(130, 0, 255, 0.18);
+      animation: logoRing 5s linear infinite;
+      pointer-events: none;
+    }
+
+    .hero-logo-wrapper::after {
+      content: "";
+      position: absolute;
+      inset: -40px;
+      border-radius: 50%;
+      border: 1px solid rgba(160, 50, 255, 0.18);
+      animation: logoRingReverse 8s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes logoRing {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes logoRingReverse {
+      from {
+        transform: rotate(360deg);
+      }
+
+      to {
+        transform: rotate(0deg);
+      }
+    }
+
+    .hero-logo {
+      width: 190px;
+      height: 190px;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      position: relative;
+      z-index: 2;
+
+      filter:
+        drop-shadow(0 0 10px rgba(0, 160, 255, 0.8))
+        drop-shadow(0 0 28px rgba(80, 80, 255, 0.5))
+        drop-shadow(0 0 50px rgba(150, 0, 255, 0.25));
+
+      animation:
+        logoFloat 4s ease-in-out infinite,
+        logoGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes logoFloat {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+      }
+
+      50% {
+        transform: translateY(-12px) scale(1.025);
+      }
+    }
+
+    @keyframes logoGlow {
+      0%, 100% {
+        filter:
+          drop-shadow(0 0 10px rgba(0, 160, 255, 0.8))
+          drop-shadow(0 0 25px rgba(80, 80, 255, 0.45));
+      }
+
+      50% {
+        filter:
+          drop-shadow(0 0 18px rgba(0, 190, 255, 1))
+          drop-shadow(0 0 40px rgba(140, 0, 255, 0.65));
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 6vw, 64px);
+      font-weight: 900;
+      letter-spacing: 2px;
+
+      background:
+        linear-gradient(
+          90deg,
+          #ffffff,
+          #71cfff,
+          #ffffff,
+          #c879ff,
+          #ffffff
+        );
+
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+
+      animation: titleShine 6s linear infinite;
+    }
+
+    @keyframes titleShine {
+      to {
+        background-position: 300% center;
+      }
+    }
+
+    .hero-subtitle {
+      max-width: 760px;
+      margin-top: 18px;
+      color: #aabbd0;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .hero-badge {
+      margin-top: 25px;
+      padding: 9px 18px;
+      border-radius: 30px;
+      border: 1px solid rgba(70, 180, 255, 0.35);
+      background: rgba(10, 30, 55, 0.55);
+      color: #79cfff;
+      font-size: 13px;
+      letter-spacing: 1px;
+      animation: badgePulse 3s ease-in-out infinite;
+    }
+
+    @keyframes badgePulse {
+      0%, 100% {
+        box-shadow: 0 0 8px rgba(0, 150, 255, 0.1);
+      }
+
+      50% {
+        box-shadow: 0 0 25px rgba(0, 150, 255, 0.25);
+      }
+    }
+
+    /* SECTION */
+
+    .section {
+      width: min(1100px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 75px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-title h2 {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #8799ad;
+      line-height: 1.6;
+    }
+
+    /* VIDEO */
+
+    .video-card {
+      position: relative;
+      min-height: 360px;
+      border-radius: 24px;
+      overflow: hidden;
+
+      border: 1px solid rgba(50, 160, 255, 0.25);
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(10, 30, 60, 0.9),
+          rgba(30, 10, 60, 0.85)
+        );
+
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.4),
+        0 0 35px rgba(0, 100, 255, 0.08);
+    }
+
+    .public-video {
+      width: 100%;
+      min-height: 360px;
+      display: none;
+      background: #000;
+      object-fit: contain;
+    }
+
+    .public-video.active {
+      display: block;
+    }
+
+    .video-placeholder {
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .video-placeholder.hidden {
+      display: none;
+    }
+
+    .play-icon {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border: 1px solid rgba(80, 190, 255, 0.5);
+      background: rgba(10, 30, 60, 0.8);
+
+      font-size: 32px;
+
+      box-shadow:
+        0 0 20px rgba(0, 150, 255, 0.35);
+
+      animation: playPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes playPulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.08);
+      }
+    }
+
+    .video-placeholder h3 {
+      margin-top: 25px;
+      font-size: 25px;
+    }
+
+    .video-placeholder p {
+      margin-top: 10px;
+      color: #91a4b9;
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    .video-note {
+      margin-top: 18px;
+      color: #68c8ff;
+      font-size: 13px;
+    }
+
+    /* FEATURES */
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+      );
+      gap: 18px;
+    }
+
+    .feature-card {
+      padding: 25px;
+      border-radius: 18px;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(15, 25, 45, 0.88),
+          rgba(20, 12, 40, 0.75)
+        );
+
+      border: 1px solid rgba(50, 160, 255, 0.2);
+
+      transition: 0.35s;
+
+      box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.25);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(70, 180, 255, 0.55);
+
+      box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.35),
+        0 0 25px rgba(0, 120, 255, 0.12);
+    }
+
+    .feature-icon {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .feature-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      color: #8fa2b7;
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    /* DOWNLOADS */
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(280px, 1fr)
+      );
+      gap: 25px;
+    }
+
+    .download-card {
+      position: relative;
+      padding: 32px;
+      border-radius: 22px;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(12, 25, 45, 0.92),
+          rgba(25, 10, 45, 0.88)
+        );
+
+      border: 1px solid rgba(50, 160, 255, 0.25);
+
+      box-shadow:
+        0 15px 50px rgba(0, 0, 0, 0.35);
+
+      overflow: hidden;
+      transition: 0.35s;
+    }
+
+    .download-card::before {
+      content: "";
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      top: -100px;
+      right: -100px;
+      border-radius: 50%;
+      background: rgba(0, 140, 255, 0.08);
+      filter: blur(10px);
+    }
+
+    .download-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(80, 190, 255, 0.6);
+    }
+
+    .platform-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      background: rgba(20, 50, 90, 0.65);
+      border: 1px solid rgba(80, 190, 255, 0.25);
+      box-shadow: 0 0 20px rgba(0, 120, 255, 0.12);
+    }
+
+    .download-card h3 {
+      margin-top: 22px;
+      font-size: 25px;
+    }
+
+    .download-card p {
+      margin-top: 9px;
+      color: #8fa2b7;
+      line-height: 1.6;
+    }
+
+    .version {
+      margin-top: 15px;
+      color: #70caff;
+      font-size: 13px;
+    }
+
+    .download-button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 22px;
+
+      border: 0;
+      border-radius: 10px;
+
+      background: linear-gradient(
+        90deg,
+        #147ee8,
+        #5a35d6
+      );
+
+      color: white;
+      font-size: 15px;
+      font-weight: 800;
+
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .download-button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow:
+        0 0 20px rgba(30, 130, 255, 0.35);
+    }
+
+    .download-button:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+      background: #293342;
+    }
+
+    /* ADMIN MODAL */
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(10px);
+
+      align-items: center;
+      justify-content: center;
+
+      padding: 20px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 430px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 32px;
+
+      border-radius: 22px;
+
+      background:
+        linear-gradient(
+          145deg,
+          #101a2a,
+          #160d27
+        );
+
+      border: 1px solid rgba(60, 170, 255, 0.35);
+
+      box-shadow:
+        0 0 60px rgba(0, 130, 255, 0.18);
+    }
+
+    .modal-box h2 {
+      font-size: 27px;
+    }
+
+    .modal-status {
+      margin-top: 7px;
+      color: #7ebce5;
+      font-size: 13px;
+    }
+
+    .modal-box input {
+      width: 100%;
+      padding: 14px;
+      margin-top: 13px;
+
+      border: 1px solid #34455d;
+      border-radius: 9px;
+
+      background: #080d16;
+      color: white;
+
+      outline: none;
+    }
+
+    .modal-box input:focus {
+      border-color: #249cff;
+      box-shadow: 0 0 12px rgba(36, 156, 255, 0.2);
+    }
+
+    .modal-box button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 12px;
+
+      border: 0;
+      border-radius: 9px;
+
+      background: #147ee8;
+      color: white;
+
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-box button:hover {
+      background: #0c63b9;
+    }
+
+    .cancel-button {
+      background: #303b4d !important;
+    }
+
+    .error-message {
+      min-height: 20px;
+      margin-top: 12px;
+      color: #ff7474;
+      font-size: 13px;
+    }
+
+    /* ADMIN PANEL */
+
+    .admin-panel {
+      display: none;
+      width: min(1150px, calc(100% - 40px));
+      margin: 50px auto;
+      padding-bottom: 70px;
+    }
+
+    .admin-panel.active {
+      display: block;
+    }
+
+    .admin-header {
+      padding: 30px;
+      border-radius: 22px;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(15, 35, 65, 0.9),
+          rgba(30, 12, 55, 0.9)
+        );
+
+      border: 1px solid rgba(60, 170, 255, 0.25);
+
+      box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.3);
+    }
+
+    .admin-header h1 {
+      font-size: 35px;
+    }
+
+    .admin-header p {
+      margin-top: 8px;
+      color: #8fa2b7;
+    }
+
+    .admin-user {
+      margin-top: 18px;
+      padding: 12px 15px;
+      border-radius: 9px;
+      background: rgba(0, 130, 255, 0.1);
+      border: 1px solid rgba(50, 160, 255, 0.2);
+      color: #79cfff;
+      word-break: break-word;
+    }
+
+    .admin-grid {
+      margin-top: 25px;
+
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(250px, 1fr)
+      );
+
+      gap: 18px;
+    }
+
+    .admin-card {
+      padding: 25px;
+      border-radius: 18px;
+
+      background:
+        rgba(12, 20, 34, 0.92);
+
+      border: 1px solid rgba(50, 160, 255, 0.2);
+
+      transition: 0.3s;
+    }
+
+    .admin-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(70, 180, 255, 0.5);
+    }
+
+    .admin-card-icon {
+      font-size: 30px;
+    }
+
+    .admin-card h3 {
+      margin-top: 15px;
+      font-size: 19px;
+    }
+
+    .admin-card p {
+      margin-top: 8px;
+      color: #899caf;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .admin-card button {
+      width: 100%;
+      padding: 11px;
+      margin-top: 18px;
+
+      border: 0;
+      border-radius: 8px;
+
+      background: #147ee8;
+      color: white;
+
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .admin-card button:hover {
+      background: #0c63b9;
+    }
+
+    .admin-card button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* VIDEO ADMIN */
+
+    .video-admin {
+      display: none;
+      margin-top: 25px;
+      padding: 25px;
+      border-radius: 18px;
+
+      background: rgba(9, 17, 30, 0.96);
+      border: 1px solid rgba(50, 160, 255, 0.25);
+    }
+
+    .video-admin.active {
+      display: block;
+    }
+
+    .video-admin h2 {
+      font-size: 25px;
+    }
+
+    .video-admin-description {
+      margin-top: 8px;
+      color: #899caf;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .video-upload-box {
+      margin-top: 20px;
+      padding: 22px;
+      border-radius: 14px;
+      border: 1px dashed rgba(70, 180, 255, 0.45);
+      background: rgba(0, 120, 255, 0.05);
+    }
+
+    .video-upload-box label {
+      display: block;
+      margin-bottom: 10px;
+      color: #79cfff;
+      font-weight: bold;
+    }
+
+    .video-file-input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 9px;
+      border: 1px solid #34455d;
+      background: #080d16;
+      color: white;
+    }
+
+    .video-admin-preview {
+      width: 100%;
+      max-height: 360px;
+      margin-top: 20px;
+      border-radius: 14px;
+      background: #000;
+      display: none;
+    }
+
+    .video-admin-preview.active {
+      display: block;
+    }
+
+    .upload-progress {
+      display: none;
+      margin-top: 15px;
+    }
+
+    .upload-progress.active {
+      display: block;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 9px;
+      margin-top: 8px;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #202b3b;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(
+        90deg,
+        #147ee8,
+        #5a35d6
+      );
+      transition: width 0.2s ease;
+    }
+
+    .video-admin-status {
+      min-height: 22px;
+      margin-top: 12px;
+      color: #70caff;
+      font-size: 13px;
+    }
+
+    .video-admin-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .video-admin-actions button {
+      margin-top: 0;
+    }
+
+    .danger-button {
+      background: #9e3030 !important;
+    }
+
+    .danger-button:hover {
+      background: #c33b3b !important;
+    }
+
+    .logout-button {
+      margin-top: 25px;
+      width: 100%;
+      padding: 14px;
+
+      border: 0;
+      border-radius: 10px;
+
+      background: #343d4d;
+      color: white;
+
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .logout-button:hover {
+      background: #4a5669;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 50px 20px;
+      text-align: center;
+      color: #66778c;
+      border-top: 1px solid rgba(50, 160, 255, 0.12);
+    }
+
+    footer strong {
+      color: #8db9d8;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 600px) {
+
+      .topbar {
+        padding: 0 15px;
+      }
+
+      .brand {
+        font-size: 15px;
+      }
+
+      .brand-logo-wrapper {
+        width: 36px;
+        height: 36px;
+      }
+
+      .hero {
+        min-height: 570px;
+        padding-top: 55px;
+      }
+
+      .hero-logo-wrapper {
+        width: 170px;
+        height: 170px;
+      }
+
+      .hero-logo {
+        width: 155px;
+        height: 155px;
+      }
+
+      .section {
+        width: min(100% - 25px, 1100px);
+        padding: 55px 0;
+      }
+
+      .section-title h2 {
+        font-size: 28px;
+      }
+
+      .video-placeholder,
+      .video-card {
+        min-height: 300px;
+      }
+
+      .public-video {
+        min-height: 300px;
+      }
+
+      .admin-panel {
+        width: calc(100% - 25px);
+      }
+
+      .video-admin-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ANIMATED PARTICLES -->
+
+  <div class="particles">
+
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+
+  </div>
+
+
+  <!-- TOP BAR -->
+
+  <header class="topbar">
+
+    <div class="brand">
+
+      <div class="brand-logo-wrapper">
+
+        <img
+          src="navith-logo-square.png"
+          class="brand-logo"
+          alt="NAVITH Expense Tracker Logo"
+          onerror="this.style.display='none';">
+
+      </div>
+
+      <span>
+        NAVITH EXPENSE TRACKER
+      </span>
+
+    </div>
+
+
+    <button
+      class="admin-button"
+      onclick="openAdminLogin()"
+      title="Admin Login">
+
+      👤
+
+    </button>
+
+  </header>
+
+
+  <!-- PUBLIC WEBSITE -->
+
+  <main id="publicPage">
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+      <div class="hero-logo-wrapper">
+
+        <img
+          src="navith-logo-circular.png"
+          class="hero-logo"
+          alt="NAVITH Expense Tracker"
+          onerror="this.style.display='none';">
+
+      </div>
+
+
+      <h1>
+        NAVITH EXPENSE TRACKER
+      </h1>
+
+
+      <p class="hero-subtitle">
+
+        A powerful and modern expense management system
+        designed to keep your financial data organized,
+        accessible and under your control.
+
+      </p>
+
+
+      <div class="hero-badge">
+
+        SMART • SECURE • MULTI-DEVICE
+
+      </div>
+
+    </section>
+
+
+    <!-- APP VIDEO -->
+
+    <section class="section">
+
+      <div class="section-title">
+
+        <h2>
+          Discover the App
+        </h2>
+
+        <p>
+          Learn how NAVITH Expense Tracker works
+          before downloading.
+        </p>
+
+      </div>
+
+
+      <div class="video-card">
+
+
+        <!-- THIS VIDEO APPEARS AFTER ADMIN UPLOAD -->
+
+        <video
+          id="publicOverviewVideo"
+          class="public-video"
+          controls
+          playsinline
+          preload="metadata">
+        </video>
+
+
+        <!-- DEFAULT PLACEHOLDER -->
+
+        <div
+          id="videoPlaceholder"
+          class="video-placeholder">
+
+          <div class="play-icon">
+            ▶
+          </div>
+
+          <h3>
+            NAVITH Expense Tracker — App Overview
+          </h3>
+
+          <p>
+            This section is reserved for the official
+            NAVITH Expense Tracker demonstration video.
+            The video will explain the interface,
+            expense management, history, cloud sync,
+            account system and other features.
+          </p>
+
+          <div class="video-note">
+            Official app demonstration video coming here.
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+
+    <section class="section">
+
+      <div class="section-title">
+
+        <h2>
+          Powerful Features
+        </h2>
+
+        <p>
+          Everything designed around simple and secure
+          expense management.
+        </p>
+
+      </div>
+
+
+      <div class="feature-grid">
+
+
+        <div class="feature-card">
+
+          <div class="feature-icon">
+            💰
+          </div>
+
+          <h3>
+            Expense Tracking
+          </h3>
+
+          <p>
+            Record income and expenses with
+            category, description, date and amount.
+          </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+          <div class="feature-icon">
+            📊
+          </div>
+
+          <h3>
+            History
+          </h3>
+
+          <p>
+            View your complete transaction history
+            in an organized interface.
+          </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+          <div class="feature-icon">
+            🔐
+          </div>
+
+          <h3>
+            Secure Account
+          </h3>
+
+          <p>
+            User accounts are designed around
+            authenticated identities.
+          </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+          <div class="feature-icon">
+            ☁️
+          </div>
+
+          <h3>
+            Cloud Sync
+          </h3>
+
+          <p>
+            Future cloud synchronization will allow
+            supported data to move between devices.
+          </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+          <div class="feature-icon">
+            💻
+          </div>
+
+          <h3>
+            Multi-Device
+          </h3>
+
+          <p>
+            The system is designed to support
+            Android and Windows experiences.
+          </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+          <div class="feature-icon">
+            🔄
+          </div>
+
+          <h3>
+            Updates
+          </h3>
+
+          <p>
+            Future releases can be managed through
+            the official update system.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- DOWNLOADS -->
+
+    <section class="section">
+
+      <div class="section-title">
+
+        <h2>
+          Download NAVITH Expense Tracker
+        </h2>
+
+        <p>
+          Official application downloads will appear here
+          when released by the administrator.
+        </p>
+
+      </div>
+
+
+      <div class="download-grid">
+
+
+        <!-- ANDROID -->
+
+        <div class="download-card">
+
+          <div class="platform-icon">
+            🤖
+          </div>
+
+          <h3>
+            Android
+          </h3>
+
+          <p>
+            Download the official Android APK
+            for supported devices.
+          </p>
+
+          <div class="version">
+            Version: Not released yet
+          </div>
+
+          <button
+            id="androidDownload"
+            class="download-button"
+            disabled>
+
+            APK Not Available
+
+          </button>
+
+        </div>
+
+
+        <!-- WINDOWS -->
+
+        <div class="download-card">
+
+          <div class="platform-icon">
+            🪟
+          </div>
+
+          <h3>
+            Windows
+          </h3>
+
+          <p>
+            Download the official Windows installer
+            for supported computers.
+          </p>
+
+          <div class="version">
+            Version: Not released yet
+          </div>
+
+          <button
+            id="windowsDownload"
+            class="download-button"
+            disabled>
+
+            Windows Installer Not Available
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ADMIN PANEL -->
+
+  <section
+    id="adminPanel"
+    class="admin-panel">
+
+
+    <div class="admin-header">
+
+      <h1>
+        Admin Control Center
+      </h1>
+
+      <p>
+        NAVITH Expense Tracker application management
+        and control system.
+      </p>
+
+
+      <div
+        id="adminUser"
+        class="admin-user">
+
+        Admin authentication required.
+
+      </div>
+
+    </div>
+
+
+    <div class="admin-grid">
+
+
+      <!-- APP RELEASES -->
+
+      <div class="admin-card">
+
+        <div class="admin-card-icon">
+          📦
+        </div>
+
+        <h3>
+          App Releases
+        </h3>
+
+        <p>
+          Manage Android APK and Windows installer
+          releases.
+        </p>
+
+        <button
+          onclick="showMessage(
+            'Release management will be connected to the official release system.'
+          )">
+
+          Manage Releases
+
+        </button>
+
+      </div>
+
+
+      <!-- CLOUD -->
+
+      <div class="admin-card">
+
+        <div class="admin-card-icon">
+          ☁️
+        </div>
+
+        <h3>
+          Cloud Control
+        </h3>
+
+        <p>
+          Control cloud availability and synchronization
+          settings for supported users.
+        </p>
+
+        <button
+          onclick="showMessage(
+            'Cloud control will be connected to Firestore.'
+          )">
+
+          Cloud Settings
+
+        </button>
+
+      </div>
+
+
+      <!-- APP CONNECT -->
+
+      <div class="admin-card">
+
+        <div class="admin-card-icon">
+          🔗
+        </div>
+
+        <h3>
+          Connect App
+        </h3>
+
+        <p>
+          Connect and verify the official application
+          with this administration system.
+        </p>
+
+        <button
+          onclick="showMessage(
+            'App connection and verification will be implemented in the next integration step.'
+          )">
+
+          Connect App
+
+        </button>
+
+      </div>
+
+
+      <!-- UPDATES -->
+
+      <div class="admin-card">
+
+        <div class="admin-card-icon">
+          🔄
+        </div>
+
+        <h3>
+          Updates
+        </h3>
+
+        <p>
+          Manage application versions, release notes
+          and update information.
+        </p>
+
+        <button
+          onclick="showMessage(
+            'Update manager will be connected to Firestore.'
+          )">
+
+          Update Manager
+
+        </button>
+
+      </div>
+
+
+      <!-- USERS -->
+
+      <div class="admin-card">
+
+        <div class="admin-card-icon">
+          👥
+        </div>
+
+        <h3>
+          Users
+        </h3>
+
+        <p>
+          Manage authorized account information
+          without exposing passwords.
+        </p>
+
+        <button
+          onclick="showMessage(
+            'User management will be connected securely.'
+          )">
+
+          User Management
+
+        </button>
+
+      </div>
+
+
+      <!-- ANNOUNCEMENTS -->
+
+      <div class="admin-card">
+
+        <div class="admin-card-icon">
+          📢
+        </div>
+
+        <h3>
+          Announcements
+        </h3>
+
+        <p>
+          Create and manage messages displayed
+          to application users.
+        </p>
+
+        <button
+          onclick="showMessage(
+            'Announcement management will be connected to Firestore.'
+          )">
+
+          Manage Announcements
+
+        </button>
+
+      </div>
+
+
+      <!-- APP SETTINGS -->
+
+      <div class="admin-card">
+
+        <div class="admin-card-icon">
+          ⚙️
+        </div>
+
+        <h3>
+          App Settings
+        </h3>
+
+        <p>
+          Manage application-wide settings
+          and configuration.
+        </p>
+
+        <button
+          onclick="showMessage(
+            'Application settings will be connected to Firestore.'
+          )">
+
+          App Settings
+
+        </button>
+
+      </div>
+
+
+      <!-- DOWNLOAD FILES -->
+
+      <div class="admin-card">
+
+        <div class="admin-card-icon">
+          📥
+        </div>
+
+        <h3>
+          Website Downloads
+        </h3>
+
+        <p>
+          Select the Android APK and Windows installer
+          that should appear on the public website.
+        </p>
+
+        <button
+          onclick="showMessage(
+            'Admin release files will control the public download buttons.'
+          )">
+
+          Manage Downloads
+
+        </button>
+
+      </div>
+
+
+      <!-- NEW: APP OVERVIEW VIDEO -->
+
+      <div class="admin-card">
+
+        <div class="admin-card-icon">
+          🎬
+        </div>
+
+        <h3>
+          App Overview Video
+        </h3>
+
+        <p>
+          Upload and control the official NAVITH Expense
+          Tracker app overview video shown on the public website.
+        </p>
+
+        <button
+          onclick="openVideoManager()">
+
+          Manage Overview Video
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- VIDEO MANAGEMENT -->
+
+    <div
+      id="videoAdmin"
+      class="video-admin">
+
+      <h2>
+        🎬 App Overview Video Manager
+      </h2>
+
+      <p class="video-admin-description">
+
+        Upload the official NAVITH Expense Tracker
+        demonstration video. After publishing, the same
+        video will appear in the public
+        “Discover the App” section.
+
+      </p>
+
+
+      <div class="video-upload-box">
+
+        <label for="overviewVideoFile">
+          Select App Overview Video
+        </label>
+
+        <input
+          id="overviewVideoFile"
+          class="video-file-input"
+          type="file"
+          accept="video/mp4,video/webm,video/ogg">
+
+
+        <button
+          id="uploadVideoButton"
+          class="admin-card-button"
+          onclick="uploadOverviewVideo()">
+
+          Upload & Publish Video
+
+        </button>
+
+
+        <div
+          id="videoUploadProgress"
+          class="upload-progress">
+
+          <span>
+            Uploading video...
+          </span>
+
+          <div class="progress-bar">
+
+            <div
+              id="videoProgressFill"
+              class="progress-fill">
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <video
+          id="adminVideoPreview"
+          class="video-admin-preview"
+          controls
+          playsinline>
+        </video>
+
+
+        <div
+          id="videoAdminStatus"
+          class="video-admin-status">
+        </div>
+
+
+        <div class="video-admin-actions">
+
+          <button
+            onclick="loadCurrentVideo()">
+
+            Refresh Current Video
+
+          </button>
+
+
+          <button
+            class="danger-button"
+            onclick="removeOverviewVideo()">
+
+            Remove Public Video
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <button
+      class="logout-button"
+      onclick="logoutAdmin()">
+
+      Logout Admin
+
+    </button>
+
+  </section>
+
+
+  <!-- ADMIN LOGIN -->
+
+  <div
+    id="adminModal"
+    class="modal">
+
+
+    <div class="modal-box">
+
+      <h2>
+        Admin Login
+      </h2>
+
+      <p class="modal-status">
+        Authorized administrators only
+      </p>
+
+
+      <input
+        type="email"
+        id="adminEmail"
+        placeholder="Admin Email"
+        autocomplete="username">
+
+
+      <input
+        type="password"
+        id="adminPassword"
+        placeholder="Password"
+        autocomplete="current-password">
+
+
+      <button
+        onclick="adminLogin()">
+
+        Login
+
+      </button>
+
+
+      <button
+        class="cancel-button"
+        onclick="closeAdminLogin()">
+
+        Cancel
+
+      </button>
+
+
+      <p
+        id="loginMessage"
+        class="error-message">
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    © 2026
+
+    <strong>
+      NAVITH EXPENSE TRACKER
+    </strong>
+
+    <br>
+
+    Official Application Website
+
+  </footer>
+
+
+  <!-- FIREBASE -->
+
+  <script type="module">
+
+    import {
+      initializeApp
+    } from
+      "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+
+
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      onAuthStateChanged,
+      signOut
+    } from
+      "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      deleteDoc
+    } from
+      "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+
+    import {
+      getStorage,
+      ref,
+      uploadBytesResumable,
+      getDownloadURL,
+      deleteObject
+    } from
+      "https://www.gstatic.com/firebasejs/12.1.0/firebase-storage.js";
+
+
+    /*
+      FIREBASE CONFIG
+    */
+
+    const firebaseConfig = {
+
+      apiKey:
+        "AIzaSyBNi15o4jHXtLm2WTZVESXqCgZMni43xiw",
+
+      authDomain:
+        "expense-tracker-463c7.firebaseapp.com",
+
+      projectId:
+        "expense-tracker-463c7",
+
+      storageBucket:
+        "expense-tracker-463c7.firebasestorage.app",
+
+      messagingSenderId:
+        "111172106608",
+
+      appId:
+        "1:111172106608:web:754b96477f1f4afef3f7b5",
+
+      measurementId:
+        "G-ZSNTD7R5LK"
+
+    };
+
+
+    /*
+      FIREBASE INITIALIZATION
+    */
+
+    const app =
+      initializeApp(firebaseConfig);
+
+
+    const auth =
+      getAuth(app);
+
+
+    const db =
+      getFirestore(app);
+
+
+    const storage =
+      getStorage(app);
+
+
+    /*
+      OVERVIEW VIDEO FIRESTORE DOCUMENT
+    */
+
+    const overviewVideoDoc =
+      doc(
+        db,
+        "publicContent",
+        "appOverviewVideo"
+      );
+
+
+    /*
+      OPEN ADMIN LOGIN
+    */
+
+    window.openAdminLogin =
+      function () {
+
+        document
+          .getElementById("adminModal")
+          .classList.add("active");
+
+
+        document
+          .getElementById("loginMessage")
+          .textContent = "";
+
+
+        document
+          .getElementById("adminEmail")
+          .focus();
+
+      };
+
+
+    /*
+      CLOSE ADMIN LOGIN
+    */
+
+    window.closeAdminLogin =
+      function () {
+
+        document
+          .getElementById("adminModal")
+          .classList.remove("active");
+
+      };
+
+
+    /*
+      ADMIN LOGIN
+    */
+
+    window.adminLogin =
+      async function () {
+
+        const email =
+          document
+            .getElementById("adminEmail")
+            .value
+            .trim();
+
+
+        const password =
+          document
+            .getElementById("adminPassword")
+            .value;
+
+
+        const message =
+          document
+            .getElementById("loginMessage");
+
+
+        if (!email || !password) {
+
+          message.textContent =
+            "Enter admin email and password.";
+
+          return;
+
+        }
+
+
+        message.textContent =
+          "Checking login...";
+
+
+        try {
+
+          await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+          );
+
+
+        } catch (error) {
+
+          console.error(error);
+
+
+          message.textContent =
+            "Invalid admin email or password.";
+
+        }
+
+      };
+
+
+    /*
+      AUTH STATE
+    */
+
+    onAuthStateChanged(
+      auth,
+      async function (user) {
+
+        const publicPage =
+          document
+            .getElementById("publicPage");
+
+
+        const adminPanel =
+          document
+            .getElementById("adminPanel");
+
+
+        const adminModal =
+          document
+            .getElementById("adminModal");
+
+
+        const adminUser =
+          document
+            .getElementById("adminUser");
+
+
+        if (user) {
+
+          publicPage.style.display =
+            "none";
+
+
+          adminPanel.classList.add(
+            "active"
+          );
+
+
+          adminModal.classList.remove(
+            "active"
+          );
+
+
+          adminUser.textContent =
+            "Authenticated account: " +
+            user.email;
+
+
+          window.scrollTo(
+            0,
+            0
+          );
+
+
+          await loadCurrentVideo();
+
+        } else {
+
+          publicPage.style.display =
+            "block";
+
+
+          adminPanel.classList.remove(
+            "active"
+          );
+
+        }
+
+      }
+    );
+
+
+    /*
+      LOAD PUBLIC OVERVIEW VIDEO
+    */
+
+    async function loadPublicOverviewVideo() {
+
+      try {
+
+        const snapshot =
+          await getDoc(
+            overviewVideoDoc
+          );
+
+
+        const video =
+          document
+            .getElementById(
+              "publicOverviewVideo"
+            );
+
+
+        const placeholder =
+          document
+            .getElementById(
+              "videoPlaceholder"
+            );
+
+
+        if (
+          snapshot.exists() &&
+          snapshot.data().url
+        ) {
+
+          video.src =
+            snapshot.data().url;
+
+
+          video.classList.add(
+            "active"
+          );
+
+
+          placeholder.classList.add(
+            "hidden"
+          );
+
+
+        } else {
+
+          video.removeAttribute(
+            "src"
+          );
+
+
+          video.classList.remove(
+            "active"
+          );
+
+
+          placeholder.classList.remove(
+            "hidden"
+          );
+
+        }
+
+      } catch (error) {
+
+        console.error(
+          "Public video load error:",
+          error
+        );
+
+      }
+
+    }
+
+
+    /*
+      LOAD CURRENT VIDEO IN ADMIN
+    */
+
+    window.loadCurrentVideo =
+      async function () {
+
+        const status =
+          document
+            .getElementById(
+              "videoAdminStatus"
+            );
+
+
+        const preview =
+          document
+            .getElementById(
+              "adminVideoPreview"
+            );
+
+
+        try {
+
+          const snapshot =
+            await getDoc(
+              overviewVideoDoc
+            );
+
+
+          if (
+            snapshot.exists() &&
+            snapshot.data().url
+          ) {
+
+            preview.src =
+              snapshot.data().url;
+
+
+            preview.classList.add(
+              "active"
+            );
+
+
+            status.textContent =
+              "Current public video is loaded.";
+
+          } else {
+
+            preview.removeAttribute(
+              "src"
+            );
+
+
+            preview.classList.remove(
+              "active"
+            );
+
+
+            status.textContent =
+              "No public overview video is currently published.";
+
+          }
+
+        } catch (error) {
+
+          console.error(error);
+
+          status.textContent =
+            "Unable to load current video.";
+
+        }
+
+      };
+
+
+    /*
+      OPEN VIDEO MANAGER
+    */
+
+    window.openVideoManager =
+      async function () {
+
+        const manager =
+          document
+            .getElementById(
+              "videoAdmin"
+            );
+
+
+        manager.classList.toggle(
+          "active"
+        );
+
+
+        if (
+          manager.classList.contains(
+            "active"
+          )
+        ) {
+
+          await loadCurrentVideo();
+
+          manager.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+
+        }
+
+      };
+
+
+    /*
+      UPLOAD OVERVIEW VIDEO
+    */
+
+    window.uploadOverviewVideo =
+      async function () {
+
+        const user =
+          auth.currentUser;
+
+
+        const fileInput =
+          document
+            .getElementById(
+              "overviewVideoFile"
+            );
+
+
+        const button =
+          document
+            .getElementById(
+              "uploadVideoButton"
+            );
+
+
+        const progressBox =
+          document
+            .getElementById(
+              "videoUploadProgress"
+            );
+
+
+        const progressFill =
+          document
+            .getElementById(
+              "videoProgressFill"
+            );
+
+
+        const status =
+          document
+            .getElementById(
+              "videoAdminStatus"
+            );
+
+
+        if (!user) {
+
+          status.textContent =
+            "Admin login is required.";
+
+          return;
+
+        }
+
+
+        if (!fileInput.files.length) {
+
+          status.textContent =
+            "Please select a video first.";
+
+          return;
+
+        }
+
+
+        const file =
+          fileInput.files[0];
+
+
+        if (!file.type.startsWith("video/")) {
+
+          status.textContent =
+            "Please select a valid video file.";
+
+          return;
+
+        }
+
+
+        /*
+          500 MB SAFETY LIMIT
+        */
+
+        if (
+          file.size >
+          500 * 1024 * 1024
+        ) {
+
+          status.textContent =
+            "Video is too large. Maximum allowed size is 500 MB.";
+
+          return;
+
+        }
+
+
+        button.disabled =
+          true;
+
+
+        progressBox.classList.add(
+          "active"
+        );
+
+
+        progressFill.style.width =
+          "0%";
+
+
+        status.textContent =
+          "Starting upload...";
+
+
+        try {
+
+          /*
+            UNIQUE STORAGE PATH
+          */
+
+          const fileName =
+            "app-overview-" +
+            Date.now() +
+            "-" +
+            file.name
+              .replace(
+                /[^a-zA-Z0-9._-]/g,
+                "_"
+              );
+
+
+          const storagePath =
+            "public/app-overview/" +
+            fileName;
+
+
+          const storageReference =
+            ref(
+              storage,
+              storagePath
+            );
+
+
+          /*
+            RESUMABLE UPLOAD
+          */
+
+          const uploadTask =
+            uploadBytesResumable(
+              storageReference,
+              file,
+              {
+                contentType:
+                  file.type
+              }
+            );
+
+
+          uploadTask.on(
+
+            "state_changed",
+
+            function (snapshot) {
+
+              const progress =
+                (
+                  snapshot.bytesTransferred /
+                  snapshot.totalBytes
+                ) * 100;
+
+
+              progressFill.style.width =
+                progress + "%";
+
+
+              status.textContent =
+                "Uploading... " +
+                Math.round(progress) +
+                "%";
+
+            },
+
+            function (error) {
+
+              console.error(error);
+
+              button.disabled =
+                false;
+
+              progressBox.classList.remove(
+                "active"
+              );
+
+
+              status.textContent =
+                "Upload failed. Check Firebase Storage Rules.";
+
+            },
+
+            async function () {
+
+              const downloadURL =
+                await getDownloadURL(
+                  uploadTask.snapshot.ref
+                );
+
+
+              /*
+                SAVE PUBLIC VIDEO DATA
+              */
+
+              await setDoc(
+                overviewVideoDoc,
+                {
+
+                  url:
+                    downloadURL,
+
+                  storagePath:
+                    storagePath,
+
+                  fileName:
+                    file.name,
+
+                  contentType:
+                    file.type,
+
+                  size:
+                    file.size,
+
+                  uploadedBy:
+                    user.uid,
+
+                  uploadedByEmail:
+                    user.email || "",
+
+                  updatedAt:
+                    new Date().toISOString()
+
+                }
+              );
+
+
+              /*
+                SHOW ADMIN PREVIEW
+              */
+
+              const preview =
+                document
+                  .getElementById(
+                    "adminVideoPreview"
+                  );
+
+
+              preview.src =
+                downloadURL;
+
+
+              preview.classList.add(
+                "active"
+              );
+
+
+              /*
+                REFRESH PUBLIC VIDEO
+              */
+
+              await loadPublicOverviewVideo();
+
+
+              progressFill.style.width =
+                "100%";
+
+
+              status.textContent =
+                "Video uploaded and published successfully.";
+
+
+              fileInput.value =
+                "";
+
+
+              button.disabled =
+                false;
+
+
+              setTimeout(
+                function () {
+
+                  progressBox.classList.remove(
+                    "active"
+                  );
+
+                },
+                1200
+              );
+
+            }
+
+          );
+
+        } catch (error) {
+
+          console.error(error);
+
+          button.disabled =
+            false;
+
+
+          progressBox.classList.remove(
+            "active"
+          );
+
+
+          status.textContent =
+            "Upload failed.";
+
+        }
+
+      };
+
+
+    /*
+      REMOVE PUBLIC OVERVIEW VIDEO
+    */
+
+    window.removeOverviewVideo =
+      async function () {
+
+        const user =
+          auth.currentUser;
+
+
+        const status =
+          document
+            .getElementById(
+              "videoAdminStatus"
+            );
+
+
+        if (!user) {
+
+          status.textContent =
+            "Admin login is required.";
+
+          return;
+
+        }
+
+
+        const confirmed =
+          confirm(
+            "Remove the current public overview video?"
+          );
+
+
+        if (!confirmed) {
+
+          return;
+
+        }
+
+
+        try {
+
+          const snapshot =
+            await getDoc(
+              overviewVideoDoc
+            );
+
+
+          if (
+            snapshot.exists()
+          ) {
+
+            const data =
+              snapshot.data();
+
+
+            if (
+              data.storagePath
+            ) {
+
+              try {
+
+                const oldVideoReference =
+                  ref(
+                    storage,
+                    data.storagePath
+                  );
+
+
+                await deleteObject(
+                  oldVideoReference
+                );
+
+              } catch (
+                storageError
+              ) {
+
+                console.warn(
+                  "Storage delete warning:",
+                  storageError
+                );
+
+              }
+
+            }
+
+
+            await deleteDoc(
+              overviewVideoDoc
+            );
+
+          }
+
+
+          const preview =
+            document
+              .getElementById(
+                "adminVideoPreview"
+              );
+
+
+          preview.removeAttribute(
+            "src"
+          );
+
+
+          preview.classList.remove(
+            "active"
+          );
+
+
+          await loadPublicOverviewVideo();
+
+
+          status.textContent =
+            "Public overview video removed.";
+
+        } catch (error) {
+
+          console.error(error);
+
+          status.textContent =
+            "Unable to remove the video.";
+
+        }
+
+      };
+
+
+    /*
+      LOGOUT
+    */
+
+    window.logoutAdmin =
+      async function () {
+
+        try {
+
+          await signOut(
+            auth
+          );
+
+
+          document
+            .getElementById(
+              "adminEmail"
+            )
+            .value = "";
+
+
+          document
+            .getElementById(
+              "adminPassword"
+            )
+            .value = "";
+
+
+        } catch (error) {
+
+          console.error(error);
+
+
+          alert(
+            "Logout failed."
+          );
+
+        }
+
+      };
+
+
+    /*
+      ADMIN CARD MESSAGE
+    */
+
+    window.showMessage =
+      function (text) {
+
+        alert(text);
+
+      };
+
+
+    /*
+      LOAD PUBLIC VIDEO ON PAGE START
+    */
+
+    loadPublicOverviewVideo();
+
+  </script>
+
+</body>
+</html>
