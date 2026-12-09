@@ -2020,8 +2020,7 @@
     import {
       getAuth,
       GoogleAuthProvider,
-      signInWithRedirect,
-      getRedirectResult,
+      signInWithPopup,
       onAuthStateChanged,
       signOut
     } from
@@ -2190,50 +2189,33 @@
             .getElementById("loginMessage");
 
 
-        message.textContent =
-          "Opening Google sign-in...";
+        if (message) {
+          message.textContent =
+            "Opening Google sign-in...";
+        }
 
 
         try {
 
-          await signInWithRedirect(
+          await signInWithPopup(
             auth,
             googleProvider
           );
 
         } catch (error) {
 
-          console.error("Google sign-in start error:", error);
+          console.error("Google sign-in error:", error);
 
-          message.textContent =
-            "Google sign-in error: " +
-            (error.code || error.message || "Unknown error") +
-            ". Please share this error code.";
+          if (message) {
+            message.textContent =
+              "Google sign-in error: " +
+              (error.code || error.message || "Unknown error") +
+              ". Please try again.";
+          }
 
         }
 
       };
-
-
-    /*
-      HANDLE GOOGLE REDIRECT RESULT
-    */
-
-    getRedirectResult(auth).catch(function (error) {
-
-      console.error("Google redirect sign-in error:", error);
-
-      const message =
-        document.getElementById("loginMessage");
-
-      if (message) {
-        message.textContent =
-          "Google redirect error: " +
-          (error.code || error.message || "Unknown error") +
-          ". Please share this error code.";
-      }
-
-    });
 
 
     /*
