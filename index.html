@@ -1962,24 +1962,11 @@
       </p>
 
 
-      <input
-        type="email"
-        id="adminEmail"
-        placeholder="Admin Email"
-        autocomplete="username">
-
-
-      <input
-        type="password"
-        id="adminPassword"
-        placeholder="Password"
-        autocomplete="current-password">
-
-
       <button
-        onclick="adminLogin()">
+        id="googleSignInButton"
+        onclick="adminLoginWithGoogle()">
 
-        Login
+        Continue with Google
 
       </button>
 
@@ -2032,7 +2019,8 @@
 
     import {
       getAuth,
-      signInWithEmailAndPassword,
+      GoogleAuthProvider,
+      signInWithPopup,
       onAuthStateChanged,
       signOut
     } from
@@ -2101,6 +2089,36 @@
       getAuth(app);
 
 
+    const googleProvider =
+      new GoogleAuthProvider();
+
+
+    googleProvider.setCustomParameters({
+      prompt: "select_account"
+    });
+
+
+    const ADMIN_EMAIL =
+      "navithexpensetracker@gmail.com";
+
+
+    function isAuthorizedAdmin(user) {
+
+      return Boolean(
+        user &&
+        user.email &&
+        user.email.toLowerCase() === ADMIN_EMAIL &&
+        user.emailVerified &&
+        user.providerData.some(
+          function (provider) {
+            return provider.providerId === "google.com";
+          }
+        )
+      );
+
+    }
+
+
     const db =
       getFirestore(app);
 
@@ -2139,7 +2157,7 @@
 
 
         document
-          .getElementById("adminEmail")
+          .getElementById("googleSignInButton")
           .focus();
 
       };
@@ -2160,50 +2178,26 @@
 
 
     /*
-      ADMIN LOGIN
+      GOOGLE ADMIN LOGIN
     */
 
-    window.adminLogin =
+    window.adminLoginWithGoogle =
       async function () {
-
-        const email =
-          document
-            .getElementById("adminEmail")
-            .value
-            .trim();
-
-
-        const password =
-          document
-            .getElementById("adminPassword")
-            .value;
-
 
         const message =
           document
             .getElementById("loginMessage");
 
 
-        if (!email || !password) {
-
-          message.textContent =
-            "Enter admin email and password.";
-
-          return;
-
-        }
-
-
         message.textContent =
-          "Checking login...";
+          "Opening Google sign-in...";
 
 
         try {
 
-          await signInWithEmailAndPassword(
+          await signInWithPopup(
             auth,
-            email,
-            password
+            googleProvider
           );
 
 
@@ -2212,8 +2206,20 @@
           console.error(error);
 
 
-          message.textContent =
-            "Invalid admin email or password.";
+          if (
+            error.code === "auth/popup-closed-by-user" ||
+            error.code === "auth/cancelled-popup-request"
+          ) {
+
+            message.textContent =
+              "Google sign-in was cancelled.";
+
+          } else {
+
+            message.textContent =
+              "Google sign-in failed. Check Firebase Google provider and authorized domains.";
+
+          }
 
         }
 
@@ -2248,7 +2254,7 @@
             .getElementById("adminUser");
 
 
-        if (user) {
+        if (isAuthorizedAdmin(user)) {
 
           publicPage.style.display =
             "none";
@@ -2262,6 +2268,11 @@
           adminModal.classList.remove(
             "active"
           );
+
+
+          document
+            .getElementById("loginMessage")
+            .textContent = "";
 
 
           adminUser.textContent =
@@ -2286,6 +2297,24 @@
           adminPanel.classList.remove(
             "active"
           );
+
+
+          if (user) {
+
+            adminModal.classList.add(
+              "active"
+            );
+
+
+            document
+              .getElementById("loginMessage")
+              .textContent =
+                "This Google account is not authorized for admin access.";
+
+
+            await signOut(auth);
+
+          }
 
         }
 
@@ -2452,6 +2481,13 @@
     window.openVideoManager =
       async function () {
 
+        if (!isAuthorizedAdmin(auth.currentUser)) {
+
+          return;
+
+        }
+
+
         const manager =
           document
             .getElementById(
@@ -2528,10 +2564,10 @@
             );
 
 
-        if (!user) {
+        if (!isAuthorizedAdmin(user)) {
 
           status.textContent =
-            "Admin login is required.";
+            "Authorized admin Google sign-in is required.";
 
           return;
 
@@ -2822,10 +2858,10 @@
             );
 
 
-        if (!user) {
+        if (!isAuthorizedAdmin(user)) {
 
           status.textContent =
-            "Admin login is required.";
+            "Authorized admin Google sign-in is required.";
 
           return;
 
@@ -2946,20 +2982,6 @@
           await signOut(
             auth
           );
-
-
-          document
-            .getElementById(
-              "adminEmail"
-            )
-            .value = "";
-
-
-          document
-            .getElementById(
-              "adminPassword"
-            )
-            .value = "";
 
 
         } catch (error) {
