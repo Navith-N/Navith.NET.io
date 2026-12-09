@@ -2203,10 +2203,12 @@
 
         } catch (error) {
 
-          console.error(error);
+          console.error("Google sign-in start error:", error);
 
           message.textContent =
-            "Google sign-in failed. Please check your connection and Firebase settings.";
+            "Google sign-in error: " +
+            (error.code || error.message || "Unknown error") +
+            ". Please share this error code.";
 
         }
 
@@ -2226,7 +2228,9 @@
 
       if (message) {
         message.textContent =
-          "Google sign-in failed. Please try again.";
+          "Google redirect error: " +
+          (error.code || error.message || "Unknown error") +
+          ". Please share this error code.";
       }
 
     });
