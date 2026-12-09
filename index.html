@@ -2020,7 +2020,8 @@
     import {
       getAuth,
       GoogleAuthProvider,
-      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
       onAuthStateChanged,
       signOut
     } from
@@ -2195,35 +2196,40 @@
 
         try {
 
-          await signInWithPopup(
+          await signInWithRedirect(
             auth,
             googleProvider
           );
-
 
         } catch (error) {
 
           console.error(error);
 
-
-          if (
-            error.code === "auth/popup-closed-by-user" ||
-            error.code === "auth/cancelled-popup-request"
-          ) {
-
-            message.textContent =
-              "Google sign-in was cancelled.";
-
-          } else {
-
-            message.textContent =
-              "Google sign-in failed. Check Firebase Google provider and authorized domains.";
-
-          }
+          message.textContent =
+            "Google sign-in failed. Please check your connection and Firebase settings.";
 
         }
 
       };
+
+
+    /*
+      HANDLE GOOGLE REDIRECT RESULT
+    */
+
+    getRedirectResult(auth).catch(function (error) {
+
+      console.error("Google redirect sign-in error:", error);
+
+      const message =
+        document.getElementById("loginMessage");
+
+      if (message) {
+        message.textContent =
+          "Google sign-in failed. Please try again.";
+      }
+
+    });
 
 
     /*
