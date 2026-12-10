@@ -1149,10 +1149,37 @@
         grid-template-columns: 1fr;
       }
     }
+  
+    /* NAVITH 6-digit security gate - staging only */
+    body.pin-locked #publicPage, body.pin-locked #adminPanel, body.pin-locked footer { display:none !important; }
+    #pinGate { display:none; position:fixed; inset:0; z-index:99999; background:#080b16; color:#f7f8ff; align-items:center; justify-content:center; padding:24px; font-family:Arial,sans-serif; }
+    body.pin-locked #pinGate { display:flex; }
+    .pin-card { width:min(100%,420px); padding:32px 26px; border:1px solid #343b59; border-radius:22px; background:#11172a; text-align:center; box-shadow:0 20px 70px rgba(0,0,0,.45); }
+    .pin-brand { color:#8da7ff; font-size:12px; letter-spacing:2px; font-weight:700; }
+    .pin-title { margin:16px 0 8px; font-size:25px; }
+    .pin-subtitle { color:#aeb7d2; line-height:1.5; font-size:14px; }
+    #navithPinInput { width:100%; box-sizing:border-box; margin:24px 0 14px; padding:16px; border:1px solid #58658d; border-radius:12px; background:#080d1d; color:white; text-align:center; font-size:26px; letter-spacing:12px; outline:none; }
+    #navithPinSubmit { width:100%; padding:14px; border:0; border-radius:12px; background:#526dff; color:white; font-size:16px; font-weight:700; cursor:pointer; }
+    #navithPinSubmit:disabled { opacity:.55; cursor:wait; }
+    #navithPinError { min-height:22px; margin-top:14px; color:#ff9b9b; font-size:13px; }
+    @media(max-width:480px) { .pin-card { padding:28px 20px; } .pin-title { font-size:22px; } }
   </style>
 </head>
 
-<body>
+<body class="pin-locked">
+  <section id="pinGate" role="dialog" aria-modal="true" aria-labelledby="navithPinTitle">
+    <div class="pin-card">
+      <div class="pin-brand">NAVITH EXPENSE TRACKER SECURITY</div>
+      <h1 class="pin-title" id="navithPinTitle">Enter your 6-digit access PIN</h1>
+      <p class="pin-subtitle">Enter the current PIN to continue to your Expense Tracker.</p>
+      <form id="navithPinForm" autocomplete="off">
+        <input id="navithPinInput" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" minlength="6" placeholder="••••••" aria-label="Six digit access PIN" required>
+        <button id="navithPinSubmit" type="submit">Unlock Expense Tracker</button>
+      </form>
+      <p id="navithPinError" role="alert" aria-live="polite"></p>
+    </div>
+  </section>
+
 
   <!-- ANIMATED PARTICLES -->
 
@@ -2007,7 +2034,7 @@
   </footer>
 
 
-  <!-- FIREBASE -->
+  <script src="./pin-gate.js" defer></script>\n\n  <!-- FIREBASE -->
 
   <script type="module">
 
