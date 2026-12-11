@@ -258,6 +258,22 @@
       transition: 0.3s;
     }
 
+    .admin-button {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .admin-button-logo {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
     .admin-button:hover {
       transform: rotate(8deg) scale(1.1);
 
@@ -1196,7 +1212,11 @@
       onclick="openAdminLogin()"
       title="Admin Login">
 
-      👤
+      <img
+        src="navith-logo-circular.png"
+        class="admin-button-logo"
+        alt="NAVITH Admin Login Logo"
+        onerror="this.style.display='none';">
 
     </button>
 
